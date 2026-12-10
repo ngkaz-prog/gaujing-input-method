@@ -1,0 +1,60 @@
+# Build Gaujing.app (standalone Q9-style input method) on a macOS runner.
+#
+# The repo is the `standalone/` folder. The build:
+#   1. regenerates CodeTable.json / Associate.json from the vendored
+#      dictionary snapshot (vendor/gaujing.dict.yaml) via tools/convert_dict.py
+#      — this happens in the Xcode "Regenerate CodeTable.json" build phase,
+#      but we also run it here first so a converter failure is loud and early.
+#   2. builds the app with xcodebuild (ad-hoc signing: no certificate needed).
+#   3. uploads Gaujing.app as a downloadable artifact.
+#
+# Install from the artifact: copy Gaujing.app to /Library/Input Methods/,
+# log out and back in, then add 九形 in
+# System Settings > Keyboard > Input Sources. First launch: right-click the
+# app > Open (Gatekeeper, because it is ad-hoc signed, not notarised).
+
+name: Build Gaujing.app
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Regenerate code tables (loud sanity check)
+        run: |
+          python3 tools/convert_dict.py
+
+      - name: Build (Release, ad-hoc signed)
+        run: |
+          xcodebuild \
+            -project Gaujing.xcodeproj \
+            -scheme Gaujing \
+            -configuration Release \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            build
+
+      - name: Verify the app bundle
+        run: |
+          ls -la build/Build/Products/Release/Gaujing.app
+          ls -la build/Build/Products/Release/Gaujing.app/Contents/Resources/
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" \
+            build/Build/Products/Release/Gaujing.app/Contents/Info.plist
+          /usr/libexec/PlistBuddy -c "Print :InputMethodConnectionName" \
+            build/Build/Products/Release/Gaujing.app/Contents/Info.plist
+
+      - name: Upload Gaujing.app
+        uses: actions/upload-artifact@v4
+        with:
+          name: Gaujing.app
+          path: build/Build/Products/Release/Gaujing.app
+          if-no-files-found: error
