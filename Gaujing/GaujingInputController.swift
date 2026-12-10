@@ -336,7 +336,7 @@ final class GaujingInputController: IMKInputController {
         guard isMenuOpen else { return }
         let index = page * 9 + (position - 1)
         guard index >= 0, index < menuItems.count else { return }
-        guard let client = self.client() as? IMKTextInput else { return }
+        guard let client = self.client() else { return }
         let item = menuItems[index]
         let codeForLearning = menuCode
         commitText(item.text, client: client)
@@ -355,7 +355,7 @@ final class GaujingInputController: IMKInputController {
         menuKind = .none
         page = 0
         candidateWindow.hide()
-        client.unmarkText()
+        clearMarkedText(client: client)
     }
 
     /// Drop the composing code and any open menu without committing.
@@ -366,7 +366,7 @@ final class GaujingInputController: IMKInputController {
         menuKind = .none
         page = 0
         candidateWindow.hide()
-        client.unmarkText()
+        clearMarkedText(client: client)
     }
 
     // MARK: - Window + marked text
@@ -404,7 +404,7 @@ final class GaujingInputController: IMKInputController {
     /// Show the composing code as marked (preedit) text in the client.
     private func updateMarkedText(client: IMKTextInput) {
         if code.isEmpty {
-            client.unmarkText()
+            clearMarkedText(client: client)
         } else {
             client.setMarkedText(
                 code as NSString,
@@ -412,6 +412,17 @@ final class GaujingInputController: IMKInputController {
                 replacementRange: NSRange(location: NSNotFound, length: 0)
             )
         }
+    }
+
+    /// Clear any marked (preedit) text. `unmarkText()` is not exposed on
+    /// `IMKTextInput` in the macOS 15 SDK, so clear it by setting an empty
+    /// marked string instead.
+    private func clearMarkedText(client: IMKTextInput) {
+        client.setMarkedText(
+            "" as NSString,
+            selectionRange: NSRange(location: 0, length: 0),
+            replacementRange: NSRange(location: NSNotFound, length: 0)
+        )
     }
 
     /// Caret line rect in screen coordinates, or nil if the client cannot
