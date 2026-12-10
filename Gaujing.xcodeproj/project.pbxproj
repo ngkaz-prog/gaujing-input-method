@@ -1,0 +1,357 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		9A1B2C3D4E5F000300000001 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A1B2C3D4E5F000200000001 /* AppDelegate.swift */; };
+		9A1B2C3D4E5F000300000002 /* GaujingInputController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A1B2C3D4E5F000200000002 /* GaujingInputController.swift */; };
+		9A1B2C3D4E5F000300000003 /* CodeTable.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A1B2C3D4E5F000200000003 /* CodeTable.swift */; };
+		9A1B2C3D4E5F000300000004 /* CandidateWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A1B2C3D4E5F000200000004 /* CandidateWindow.swift */; };
+		9A1B2C3D4E5F000300000005 /* UserDictionary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A1B2C3D4E5F000200000005 /* UserDictionary.swift */; };
+		9A1B2C3D4E5F000300000006 /* Punctuation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A1B2C3D4E5F000200000006 /* Punctuation.swift */; };
+		9A1B2C3D4E5F000300000007 /* CodeTable.json in Resources */ = {isa = PBXBuildFile; fileRef = 9A1B2C3D4E5F000200000008 /* CodeTable.json */; };
+		9A1B2C3D4E5F000300000008 /* Associate.json in Resources */ = {isa = PBXBuildFile; fileRef = 9A1B2C3D4E5F000200000009 /* Associate.json */; };
+		9A1B2C3D4E5F000300000009 /* InputMethodKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9A1B2C3D4E5F00020000000B /* InputMethodKit.framework */; };
+		9A1B2C3D4E5F00030000000A /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9A1B2C3D4E5F00020000000C /* AppKit.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		9A1B2C3D4E5F000200000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		9A1B2C3D4E5F000200000002 /* GaujingInputController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GaujingInputController.swift; sourceTree = "<group>"; };
+		9A1B2C3D4E5F000200000003 /* CodeTable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CodeTable.swift; sourceTree = "<group>"; };
+		9A1B2C3D4E5F000200000004 /* CandidateWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CandidateWindow.swift; sourceTree = "<group>"; };
+		9A1B2C3D4E5F000200000005 /* UserDictionary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserDictionary.swift; sourceTree = "<group>"; };
+		9A1B2C3D4E5F000200000006 /* Punctuation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Punctuation.swift; sourceTree = "<group>"; };
+		9A1B2C3D4E5F000200000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		9A1B2C3D4E5F000200000008 /* CodeTable.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = CodeTable.json; sourceTree = "<group>"; };
+		9A1B2C3D4E5F000200000009 /* Associate.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = Associate.json; sourceTree = "<group>"; };
+		9A1B2C3D4E5F00020000000A /* convert_dict.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = convert_dict.py; sourceTree = "<group>"; };
+		9A1B2C3D4E5F00020000000B /* InputMethodKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = InputMethodKit.framework; path = System/Library/Frameworks/InputMethodKit.framework; sourceTree = SDKROOT; };
+		9A1B2C3D4E5F00020000000C /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
+		9A1B2C3D4E5F000100000008 /* Gaujing.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Gaujing.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		9A1B2C3D4E5F00010000000A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9A1B2C3D4E5F000300000009 /* InputMethodKit.framework in Frameworks */,
+				9A1B2C3D4E5F00030000000A /* AppKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		9A1B2C3D4E5F000100000002 = {
+			isa = PBXGroup;
+			children = (
+				9A1B2C3D4E5F000100000003 /* Gaujing */,
+				9A1B2C3D4E5F000100000005 /* tools */,
+				9A1B2C3D4E5F000100000006 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		9A1B2C3D4E5F000100000003 /* Gaujing */ = {
+			isa = PBXGroup;
+			children = (
+				9A1B2C3D4E5F000200000001 /* AppDelegate.swift */,
+				9A1B2C3D4E5F000200000002 /* GaujingInputController.swift */,
+				9A1B2C3D4E5F000200000003 /* CodeTable.swift */,
+				9A1B2C3D4E5F000200000004 /* CandidateWindow.swift */,
+				9A1B2C3D4E5F000200000005 /* UserDictionary.swift */,
+				9A1B2C3D4E5F000200000006 /* Punctuation.swift */,
+				9A1B2C3D4E5F000200000007 /* Info.plist */,
+				9A1B2C3D4E5F000100000004 /* Resources */,
+			);
+			name = Gaujing;
+			path = Gaujing;
+			sourceTree = "<group>";
+		};
+		9A1B2C3D4E5F000100000004 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				9A1B2C3D4E5F000200000008 /* CodeTable.json */,
+				9A1B2C3D4E5F000200000009 /* Associate.json */,
+			);
+			name = Resources;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		9A1B2C3D4E5F000100000005 /* tools */ = {
+			isa = PBXGroup;
+			children = (
+				9A1B2C3D4E5F00020000000A /* convert_dict.py */,
+			);
+			name = tools;
+			path = tools;
+			sourceTree = "<group>";
+		};
+		9A1B2C3D4E5F000100000006 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9A1B2C3D4E5F000100000008 /* Gaujing.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		9A1B2C3D4E5F000100000007 /* Gaujing */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 9A1B2C3D4E5F00010000000E /* Build configuration list for PBXNativeTarget "Gaujing" */;
+			buildPhases = (
+				9A1B2C3D4E5F00010000000C /* Regenerate CodeTable.json */,
+				9A1B2C3D4E5F000100000009 /* Sources */,
+				9A1B2C3D4E5F00010000000A /* Frameworks */,
+				9A1B2C3D4E5F00010000000B /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Gaujing;
+			productName = Gaujing;
+			productReference = 9A1B2C3D4E5F000100000008 /* Gaujing.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9A1B2C3D4E5F000100000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					9A1B2C3D4E5F000100000007 /* Gaujing */ = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 9A1B2C3D4E5F00010000000D /* Build configuration list for PBXProject "Gaujing" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 9A1B2C3D4E5F000100000002;
+			productRefGroup = 9A1B2C3D4E5F000100000006 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				9A1B2C3D4E5F000100000007 /* Gaujing */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9A1B2C3D4E5F00010000000B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9A1B2C3D4E5F000300000007 /* CodeTable.json in Resources */,
+				9A1B2C3D4E5F000300000008 /* Associate.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		9A1B2C3D4E5F00010000000C /* Regenerate CodeTable.json */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"$(PROJECT_DIR)/tools/convert_dict.py",
+				"$(PROJECT_DIR)/../files/gaujing.dict.yaml",
+				"$(PROJECT_DIR)/../files/lua/associate_data.lua",
+				"$(PROJECT_DIR)/vendor/gaujing.dict.yaml",
+				"$(PROJECT_DIR)/vendor/associate_data.lua",
+			);
+			name = "Regenerate CodeTable.json";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(PROJECT_DIR)/Gaujing/Resources/CodeTable.json",
+				"$(PROJECT_DIR)/Gaujing/Resources/Associate.json",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Regenerate the bundled code tables from the Rime dictionary.\n# Canonical source is ../files/ (local dev); the repo build falls back to vendor/.\npython3 \"${PROJECT_DIR}/tools/convert_dict.py\" --out \"${PROJECT_DIR}/Gaujing/Resources\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		9A1B2C3D4E5F000100000009 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9A1B2C3D4E5F000300000001 /* AppDelegate.swift in Sources */,
+				9A1B2C3D4E5F000300000002 /* GaujingInputController.swift in Sources */,
+				9A1B2C3D4E5F000300000003 /* CodeTable.swift in Sources */,
+				9A1B2C3D4E5F000300000004 /* CandidateWindow.swift in Sources */,
+				9A1B2C3D4E5F000300000005 /* UserDictionary.swift in Sources */,
+				9A1B2C3D4E5F000300000006 /* Punctuation.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		9A1B2C3D4E5F00010000000F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGNING_ALLOWED = NO;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFS = "";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		9A1B2C3D4E5F000100000010 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGNING_ALLOWED = NO;
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFS = "";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		9A1B2C3D4E5F000100000011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGNING_ALLOWED = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				INFOPLIST_FILE = "Gaujing/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "ai.muse.gaujing";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		9A1B2C3D4E5F000100000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				CODE_SIGNING_ALLOWED = NO;
+				COPY_PHASE_STRIP = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				INFOPLIST_FILE = "Gaujing/Info.plist";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "ai.muse.gaujing";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		9A1B2C3D4E5F00010000000D /* Build configuration list for PBXProject "Gaujing" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A1B2C3D4E5F00010000000F /* Debug */,
+				9A1B2C3D4E5F000100000010 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		9A1B2C3D4E5F00010000000E /* Build configuration list for PBXNativeTarget "Gaujing" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9A1B2C3D4E5F000100000011 /* Debug */,
+				9A1B2C3D4E5F000100000012 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9A1B2C3D4E5F000100000001 /* Project object */;
+}
