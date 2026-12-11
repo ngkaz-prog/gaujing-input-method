@@ -30,6 +30,7 @@ import InputMethodKit
 /// 分體 <left feature><component><right feature>; max 3 digits, then pick.
 /// Feature digits: 橫7 豎8 撇9 / 點4 折5 圓6 / 十1 交2 缺3; 0 = confirm.
 /// Candidates appear only for a complete 3-digit code (like Q9).
+@objc(GaujingInputController)
 final class GaujingInputController: IMKInputController {
 
     // MARK: - Menu state
