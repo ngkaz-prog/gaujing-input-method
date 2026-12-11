@@ -28,5 +28,40 @@
 	<string>NSApplication</string>
 	<key>InputMethodConnectionName</key>
 	<string>Gaujing_Connection</string>
+	<key>InputMethodServerControllerClass</key>
+	<string>GaujingInputController</string>
+	<key>InputMethodServerDelegateClass</key>
+	<string>GaujingInputController</string>
+	<key>TISInputSourceID</key>
+	<string>ai.muse.gaujing</string>
+	<key>ComponentInputModeDict</key>
+	<dict>
+		<key>tsInputModeListKey</key>
+		<dict>
+			<key>ai.muse.gaujing.Hant</key>
+			<dict>
+				<key>TISInputSourceID</key>
+				<string>ai.muse.gaujing.Hant</string>
+				<key>TISIntendedLanguage</key>
+				<string>zh-Hant</string>
+				<key>tsInputModeCharacterRepertoireKey</key>
+				<array>
+					<string>Hant</string>
+				</array>
+				<key>tsInputModeDefaultStateKey</key>
+				<true/>
+				<key>tsInputModeIsVisibleKey</key>
+				<true/>
+				<key>tsInputModePrimaryInScriptKey</key>
+				<true/>
+				<key>tsInputModeScriptKey</key>
+				<string>smUnicodeScript</string>
+			</dict>
+		</dict>
+		<key>tsVisibleInputModeOrderedArrayKey</key>
+		<array>
+			<string>ai.muse.gaujing.Hant</string>
+		</array>
+	</dict>
 </dict>
 </plist>
