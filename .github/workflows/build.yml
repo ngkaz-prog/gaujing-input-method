@@ -39,8 +39,8 @@ jobs:
             -scheme Gaujing \
             -configuration Release \
             -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO \
-            CODE_SIGN_IDENTITY="" \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGNING_REQUIRED=YES \
             build
 
       - name: Verify the app bundle
@@ -51,10 +51,19 @@ jobs:
             build/Build/Products/Release/Gaujing.app/Contents/Info.plist
           /usr/libexec/PlistBuddy -c "Print :InputMethodConnectionName" \
             build/Build/Products/Release/Gaujing.app/Contents/Info.plist
+          echo "--- code signature (must be ad-hoc, not unsigned) ---"
+          codesign -dv build/Build/Products/Release/Gaujing.app 2>&1
+          codesign --verify --verbose build/Build/Products/Release/Gaujing.app
+
+      - name: Package a proper .zip (Gaujing.app folder at the top)
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent \
+            build/Build/Products/Release/Gaujing.app Gaujing.app.zip
+          unzip -l Gaujing.app.zip | head -20
 
       - name: Upload Gaujing.app
         uses: actions/upload-artifact@v4
         with:
           name: Gaujing.app
-          path: build/Build/Products/Release/Gaujing.app
+          path: Gaujing.app.zip
           if-no-files-found: error
