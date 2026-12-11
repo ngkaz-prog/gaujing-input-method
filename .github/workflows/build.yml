@@ -57,15 +57,17 @@ jobs:
           # check for the ad-hoc signature marker instead.
           codesign -dv build/Build/Products/Release/Gaujing.app 2>&1 | grep -q "Signature=adhoc"
 
-      - name: Package a proper .zip (Gaujing.app folder at the top)
+      - name: Package the app (no double-zip)
         run: |
-          ditto -c -k --sequesterRsrc --keepParent \
-            build/Build/Products/Release/Gaujing.app Gaujing.app.zip
-          unzip -l Gaujing.app.zip | head -20
+          rm -rf artifact
+          mkdir -p artifact
+          ditto build/Build/Products/Release/Gaujing.app artifact/Gaujing.app
+          ls -la artifact/Gaujing.app
+          ls -la artifact/Gaujing.app/Contents/Resources/
 
       - name: Upload Gaujing.app
         uses: actions/upload-artifact@v4
         with:
           name: Gaujing.app
-          path: Gaujing.app.zip
+          path: artifact
           if-no-files-found: error
