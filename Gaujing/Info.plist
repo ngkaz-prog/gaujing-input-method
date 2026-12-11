@@ -9,7 +9,7 @@
 	<key>CFBundleExecutable</key>
 	<string>Gaujing</string>
 	<key>CFBundleIdentifier</key>
-	<string>ai.muse.gaujing</string>
+	<string>ai.muse.inputmethod.gaujing</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
@@ -33,15 +33,15 @@
 	<key>InputMethodServerDelegateClass</key>
 	<string>GaujingInputController</string>
 	<key>TISInputSourceID</key>
-	<string>ai.muse.gaujing</string>
+	<string>ai.muse.inputmethod.gaujing</string>
 	<key>ComponentInputModeDict</key>
 	<dict>
 		<key>tsInputModeListKey</key>
 		<dict>
-			<key>ai.muse.gaujing.Hant</key>
+			<key>ai.muse.inputmethod.gaujing.Hant</key>
 			<dict>
 				<key>TISInputSourceID</key>
-				<string>ai.muse.gaujing.Hant</string>
+				<string>ai.muse.inputmethod.gaujing.Hant</string>
 				<key>TISIntendedLanguage</key>
 				<string>zh-Hant</string>
 				<key>tsInputModeCharacterRepertoireKey</key>
@@ -60,7 +60,7 @@
 		</dict>
 		<key>tsVisibleInputModeOrderedArrayKey</key>
 		<array>
-			<string>ai.muse.gaujing.Hant</string>
+			<string>ai.muse.inputmethod.gaujing.Hant</string>
 		</array>
 	</dict>
 </dict>
