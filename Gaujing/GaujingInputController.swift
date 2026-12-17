@@ -42,10 +42,15 @@ final class GaujingInputController: IMKInputController {
         case punctuation  // 23 標點 marks
     }
 
-    private let codeTable = CodeTable()
-    private let associateTable = AssociateTable()
-    private let userDict = UserDictionary()
-    private let candidateWindow = CandidateWindow()
+    // Loaded lazily so controller creation itself can never fail or stall
+    // on table loading / window creation; each is built on first use.
+    private lazy var codeTable = CodeTable()
+    private lazy var associateTable = AssociateTable()
+    private lazy var userDict = UserDictionary()
+    private lazy var candidateWindow = CandidateWindow()
+
+    /// Counts handle() calls for diagnostic logging (first 50 logged).
+    private var handleLogCount = 0
 
     /// Composing code, 0...3 digits. Empty when nothing is being typed.
     private var code = ""
@@ -125,13 +130,20 @@ final class GaujingInputController: IMKInputController {
 
     // MARK: - Lifecycle
 
+    override init(server: IMKServer, delegate: Any?, client inputClient: Any) {
+        super.init(server: server, delegate: delegate, client: inputClient)
+        GLog.log("controller init")
+    }
+
     override func activateServer(_ sender: Any) {
+        GLog.log("activateServer")
         candidateWindow.onSelect = { [weak self] position in
             self?.pickCandidate(at: position)
         }
     }
 
     override func deactivateServer(_ sender: Any) {
+        GLog.log("deactivateServer")
         candidateWindow.hide()
         code = ""
         menuItems = []
@@ -147,6 +159,15 @@ final class GaujingInputController: IMKInputController {
     // MARK: - Key dispatch
 
     override func handle(_ event: NSEvent, client sender: Any) -> Bool {
+        let result = handleKey(event, client: sender)
+        if handleLogCount < 50 {
+            handleLogCount += 1
+            GLog.log("handle #\(handleLogCount) keyCode=\(event.keyCode) type=\(event.type.rawValue) -> \(result)")
+        }
+        return result
+    }
+
+    private func handleKey(_ event: NSEvent, client sender: Any) -> Bool {
         guard event.type == .keyDown else { return false }
         // Command / Control / Option shortcuts belong to the app — never eat them.
         let flags = event.modifierFlags
