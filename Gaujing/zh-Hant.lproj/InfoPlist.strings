@@ -1,0 +1,7 @@
+/* Localized names for the 九形 input method and its Traditional Chinese mode.
+   The input menu name for a mode is looked up here by input source ID;
+   without these entries the menu falls back to the raw mode ID. */
+"CFBundleDisplayName" = "九形";
+"CFBundleName" = "九形";
+"ai.muse.inputmethod.gaujing" = "九形";
+"ai.muse.inputmethod.gaujing.Hant" = "九形";
