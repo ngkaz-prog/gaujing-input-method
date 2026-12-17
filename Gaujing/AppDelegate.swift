@@ -12,10 +12,45 @@ import InputMethodKit
 /// Kit; the system then creates a GaujingInputController for each client
 /// (text field) the user types in.
 ///
-/// How IMK finds the controller: IMKServer instantiates the app's
-/// IMKInputController subclass automatically for each connected client.
-/// (Verify on macOS: if the controller is never created, the server needs
-/// an explicit delegate / controller class registration — see STATUS.md.)
+/// How IMK finds the controller: Info.plist declares
+/// InputMethodServerControllerClass = GaujingInputController, and the
+/// Swift class carries @objc(GaujingInputController) so its Objective-C
+/// runtime name matches that string exactly (without the annotation the
+/// runtime name would be Gaujing.GaujingInputController and the lookup
+/// would fail silently — that was the run #10 inert-typing bug).
+
+/// File logger for field diagnosis: appends timestamped lines to
+/// ~/Library/Logs/Gaujing.log so launch / server / controller / key
+/// handling can be verified after the fact without Console or Terminal.
+/// Also mirrors to NSLog (unified log).
+enum GLog {
+    private static let url: URL = {
+        let dir = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask).first!
+            .appendingPathComponent("Logs", isDirectory: true)
+        try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+        return dir.appendingPathComponent("Gaujing.log")
+    }()
+
+    private static let formatter: DateFormatter = {
+        let f = DateFormatter()
+        f.dateFormat = "yyyy-MM-dd HH:mm:ss.SSS"
+        return f
+    }()
+
+    static func log(_ message: String) {
+        NSLog("[Gaujing] %@", message)
+        let line = "[\(formatter.string(from: Date()))] \(message)\n"
+        guard let data = line.data(using: .utf8) else { return }
+        if FileManager.default.fileExists(atPath: url.path),
+           let handle = try? FileHandle(forWritingTo: url) {
+            handle.seekToEndOfFile()
+            handle.write(data)
+            try? handle.close()
+        } else {
+            try? data.write(to: url)
+        }
+    }
+}
 
 @main
 class AppDelegate: NSObject, NSApplicationDelegate {
@@ -25,16 +60,20 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     private var server: IMKServer?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        GLog.log("launched; bundleID=\(Bundle.main.bundleIdentifier ?? "nil") connection=\(AppDelegate.connectionName)")
+        GLog.log("NSClassFromString GaujingInputController: \(NSClassFromString("GaujingInputController") != nil); Gaujing.GaujingInputController: \(NSClassFromString("Gaujing.GaujingInputController") != nil)")
         server = IMKServer(
             name: AppDelegate.connectionName,
             bundleIdentifier: Bundle.main.bundleIdentifier ?? "ai.muse.gaujing"
         )
+        GLog.log("IMKServer created: \(server != nil)")
         if server == nil {
-            NSLog("[Gaujing] Failed to create IMKServer — check InputMethodConnectionName in Info.plist")
+            GLog.log("Failed to create IMKServer — check InputMethodConnectionName in Info.plist")
         }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        GLog.log("terminating")
         server = nil
     }
 }
