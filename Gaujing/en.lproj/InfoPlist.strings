@@ -1,0 +1,5 @@
+/* Localized names for the Gaujing input method and its Traditional Chinese mode. */
+"CFBundleDisplayName" = "Gaujing";
+"CFBundleName" = "Gaujing";
+"ai.muse.inputmethod.gaujing" = "Gaujing";
+"ai.muse.inputmethod.gaujing.Hant" = "Gaujing";
