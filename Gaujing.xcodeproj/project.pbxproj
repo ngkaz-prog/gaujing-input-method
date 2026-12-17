@@ -17,6 +17,7 @@
 		9A1B2C3D4E5F000300000008 /* Associate.json in Resources */ = {isa = PBXBuildFile; fileRef = 9A1B2C3D4E5F000200000009 /* Associate.json */; };
 		9A1B2C3D4E5F000300000009 /* InputMethodKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9A1B2C3D4E5F00020000000B /* InputMethodKit.framework */; };
 		9A1B2C3D4E5F00030000000A /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9A1B2C3D4E5F00020000000C /* AppKit.framework */; };
+		9A1B2C3D4E5F00030000000B /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9A1B2C3D4E5F000100000013 /* InfoPlist.strings */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -32,6 +33,8 @@
 		9A1B2C3D4E5F00020000000A /* convert_dict.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; path = convert_dict.py; sourceTree = "<group>"; };
 		9A1B2C3D4E5F00020000000B /* InputMethodKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = InputMethodKit.framework; path = System/Library/Frameworks/InputMethodKit.framework; sourceTree = SDKROOT; };
 		9A1B2C3D4E5F00020000000C /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
+		9A1B2C3D4E5F00020000000D /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		9A1B2C3D4E5F00020000000E /* zh-Hant */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		9A1B2C3D4E5F000100000008 /* Gaujing.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Gaujing.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -67,6 +70,7 @@
 				9A1B2C3D4E5F000200000005 /* UserDictionary.swift */,
 				9A1B2C3D4E5F000200000006 /* Punctuation.swift */,
 				9A1B2C3D4E5F000200000007 /* Info.plist */,
+				9A1B2C3D4E5F000100000013 /* InfoPlist.strings */,
 				9A1B2C3D4E5F000100000004 /* Resources */,
 			);
 			name = Gaujing;
@@ -101,6 +105,18 @@
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
+
+/* Begin PBXVariantGroup section */
+		9A1B2C3D4E5F000100000013 /* InfoPlist.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				9A1B2C3D4E5F00020000000D /* en */,
+				9A1B2C3D4E5F00020000000E /* zh-Hant */,
+			);
+			name = InfoPlist.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
 
 /* Begin PBXNativeTarget section */
 		9A1B2C3D4E5F000100000007 /* Gaujing */ = {
@@ -142,6 +158,7 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
+				"zh-Hant",
 				Base,
 			);
 			mainGroup = 9A1B2C3D4E5F000100000002;
@@ -161,6 +178,7 @@
 			files = (
 				9A1B2C3D4E5F000300000007 /* CodeTable.json in Resources */,
 				9A1B2C3D4E5F000300000008 /* Associate.json in Resources */,
+				9A1B2C3D4E5F00030000000B /* InfoPlist.strings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
